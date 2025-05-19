@@ -1,11 +1,10 @@
-// src/context/AuthContext.jsx
 import React, { createContext, useState, useEffect } from "react";
-import { getAuth, onAuthStateChanged, signOut } from "firebase/auth";
-import app from "../firebase/firebase.config"; // ✅ এখন ঠিকমতো কাজ করবে
+import { onAuthStateChanged, signOut } from "firebase/auth";
+
+// **Named import from firebase.config.js**
+import { app, auth } from "../firebase/firebase.config";
 
 export const AuthContext = createContext();
-
-const auth = getAuth(app);
 
 const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
@@ -21,11 +20,7 @@ const AuthProvider = ({ children }) => {
 
   const logOut = () => signOut(auth);
 
-  const authInfo = {
-    user,
-    loading,
-    logOut,
-  };
+  const authInfo = { user, loading, logOut };
 
   return (
     <AuthContext.Provider value={authInfo}>
