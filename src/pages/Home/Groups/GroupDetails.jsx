@@ -13,10 +13,12 @@ const GroupDetails = () => {
     fetch(`http://localhost:3000/groups/${id}`)
       .then((res) => res.json())
       .then((data) => {
+        console.log("Fetched group:", data);  // ডিবাগ লগ
         setGroup(data);
         setLoading(false);
       })
       .catch((err) => {
+        console.error("Error loading group:", err);  // ডিবাগ লগ
         toast.error("Failed to load group");
         setLoading(false);
       });
@@ -24,14 +26,48 @@ const GroupDetails = () => {
 
   const isGroupActive = () => {
     if (!group?.eventDate) return false;
+
     const today = new Date();
     const eventDate = new Date(group.eventDate);
+
+    console.log("Event Date:", eventDate);  // ডিবাগ লগ
+    console.log("Today:", today);
+    console.log("Is event date valid?", !isNaN(eventDate.getTime()));  // ডিবাগ লগ
+
+    if (isNaN(eventDate.getTime())) {
+      // Invalid date
+      return false;
+    }
+
     return eventDate >= today;
   };
 
   const handleJoin = () => {
-    // Optional: send join request to backend here
-    toast.success("You have joined the group!");
+    if (!user) {
+      toast.error("You must be logged in to join a group");
+      return;
+    }
+
+    fetch(`http://localhost:3000/groups/${id}/join`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${user.token}`, // তোমার টোকেন যদি থাকে
+      },
+      body: JSON.stringify({ userId: user.uid }),
+    })
+      .then((res) => {
+        if (!res.ok) {
+          throw new Error("Failed to join group");
+        }
+        return res.json();
+      })
+      .then(() => {
+        toast.success("You have joined the group!");
+      })
+      .catch(() => {
+        toast.error("Failed to join the group");
+      });
   };
 
   if (loading) return <div className="text-center mt-10">Loading...</div>;
