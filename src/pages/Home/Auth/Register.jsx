@@ -7,6 +7,7 @@ import {
   updateProfile,
   signInWithPopup
 } from "firebase/auth";
+import { FiEye, FiEyeOff } from "react-icons/fi";
 
 const Register = () => {
   const navigate = useNavigate();
@@ -87,7 +88,6 @@ const Register = () => {
       setLoading(true);
       await signInWithPopup(auth, googleProvider);
       toast.success("Signed in with Google! 🎉");
-
       setTimeout(() => navigate("/login"), 1500);
     } catch (err) {
       toast.error("Google Sign-in failed: " + err.message);
@@ -97,10 +97,10 @@ const Register = () => {
   };
 
   return (
-    <div className="max-w-md mx-auto p-4 border rounded mt-10">
-      <h2 className="text-2xl font-bold mb-4">Register</h2>
+    <div className="max-w-md mx-auto p-4 border rounded mt-10 shadow-md bg-white">
+      <h2 className="text-2xl font-bold mb-4 text-center">Register</h2>
 
-      {error && <p className="text-red-500 mb-2">{error}</p>}
+      {error && <p className="text-red-500 mb-2 text-center">{error}</p>}
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-3">
         <input
@@ -110,8 +110,9 @@ const Register = () => {
           value={formData.name}
           onChange={handleChange}
           required
-          className="input input-bordered"
+          className="input input-bordered w-full"
         />
+
         <input
           type="email"
           name="email"
@@ -119,8 +120,9 @@ const Register = () => {
           value={formData.email}
           onChange={handleChange}
           required
-          className="input input-bordered"
+          className="input input-bordered w-full"
         />
+
         <div className="relative">
           <input
             type={showPassword ? "text" : "password"}
@@ -129,15 +131,15 @@ const Register = () => {
             value={formData.password}
             onChange={handleChange}
             required
-            className="input input-bordered pr-10"
+            className="input input-bordered w-full pr-10"
           />
           <button
             type="button"
             onClick={() => setShowPassword(!showPassword)}
-            className="absolute right-2 top-2 text-gray-600 text-sm"
+            className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500"
             tabIndex={-1}
           >
-            {showPassword ? "Hide" : "Show"}
+            {showPassword ? <FiEyeOff size={20} /> : <FiEye size={20} />}
           </button>
         </div>
 
@@ -147,7 +149,7 @@ const Register = () => {
           placeholder="Photo URL (optional)"
           value={formData.photoURL}
           onChange={handleChange}
-          className="input input-bordered"
+          className="input input-bordered w-full"
         />
 
         <div className="text-sm mt-1 space-y-1">
@@ -177,7 +179,7 @@ const Register = () => {
 
       <button
         onClick={handleGoogleSignIn}
-        className="btn btn-outline btn-google"
+        className="btn btn-outline btn-google w-full"
         disabled={loading}
       >
         Sign Up with Google

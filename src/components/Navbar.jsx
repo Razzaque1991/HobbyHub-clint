@@ -1,11 +1,12 @@
 import { Link, NavLink, useNavigate } from "react-router-dom";
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { AuthContext } from "../context/AuthContext";
 import { toast } from "react-hot-toast";
 
 const Navbar = () => {
   const { user, logOut } = useContext(AuthContext);
   const navigate = useNavigate();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const handleLogout = async () => {
     try {
@@ -17,65 +18,72 @@ const Navbar = () => {
     }
   };
 
+  const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
+
+  const commonNavLinks = (
+    <>
+      <li>
+        <NavLink
+          to="/"
+          className={({ isActive }) =>
+            isActive ? "text-blue-500 font-bold" : "hover:text-blue-500"
+          }
+        >
+          Home
+        </NavLink>
+      </li>
+      <li>
+        <NavLink
+          to="/groups"
+          className={({ isActive }) =>
+            isActive ? "text-blue-500 font-bold" : "hover:text-blue-500"
+          }
+        >
+          All Groups
+        </NavLink>
+      </li>
+      {user && (
+        <>
+          <li>
+            <NavLink
+              to="/create-group"
+              className={({ isActive }) =>
+                isActive ? "text-blue-500 font-bold" : "hover:text-blue-500"
+              }
+            >
+              Create Group
+            </NavLink>
+          </li>
+          <li>
+            <NavLink
+              to="/my-groups"
+              className={({ isActive }) =>
+                isActive ? "text-blue-500 font-bold" : "hover:text-blue-500"
+              }
+            >
+              My Groups
+            </NavLink>
+          </li>
+        </>
+      )}
+    </>
+  );
+
   return (
     <div className="bg-white shadow-md">
-      <div className="navbar container mx-auto px-4 py-2 flex justify-between items-center">
-        {/* Logo/Brand */}
+      <div className="container mx-auto px-4 py-3 flex justify-between items-center">
+        {/* Brand */}
         <Link to="/" className="text-2xl font-bold text-blue-600">
           HobbyHub
         </Link>
 
-        {/* Main Nav */}
-        <ul className="flex gap-6 items-center font-medium">
-          <li>
-            <NavLink
-              to="/"
-              className={({ isActive }) =>
-                isActive ? "text-blue-500 font-bold" : undefined
-              }
-            >
-              Home
-            </NavLink>
-          </li>
-          <li>
-            <NavLink
-              to="/groups"
-              className={({ isActive }) =>
-                isActive ? "text-blue-500 font-bold" : undefined
-              }
-            >
-              All Groups
-            </NavLink>
-          </li>
-
-          {user && (
-            <>
-              <li>
-                <NavLink
-                  to="/create-group"
-                  className={({ isActive }) =>
-                    isActive ? "text-blue-500 font-bold" : undefined
-                  }
-                >
-                  Create Group
-                </NavLink>
-              </li>
-              <li>
-                <NavLink
-                  to="/my-groups"
-                  className={({ isActive }) =>
-                    isActive ? "text-blue-500 font-bold" : undefined
-                  }
-                >
-                  My Groups
-                </NavLink>
-              </li>
-            </>
-          )}
+        {/* Desktop & Tablet Nav */}
+        <ul className="hidden md:flex gap-6 items-center font-medium">
+          {commonNavLinks}
         </ul>
 
-        {/* Right Side */}
-        <div className="flex items-center gap-4">
+        {/* Right Actions (Desktop & Tablet) */}
+        <div className="hidden md:flex items-center gap-4">
           {!user ? (
             <>
               <Link to="/login" className="btn btn-outline btn-sm">
@@ -92,38 +100,16 @@ const Navbar = () => {
                 <img
                   src={user.photoURL || "/default-avatar.png"}
                   alt="User"
-                  className="w-full h-full object-cover rounded-full"
+                  className="w-full h-full object-cover"
                 />
               </div>
 
-              {/* Display Name on Hover */}
-              <span
-                className="
-                  absolute
-                  top-full
-                  left-1/2
-                  -translate-x-1/2
-                  mt-1
-                  px-3
-                  py-1
-                  rounded
-                  bg-white
-                  text-sm
-                  text-gray-700
-                  shadow
-                  opacity-0
-                  group-hover:opacity-100
-                  pointer-events-none
-                  transition-opacity
-                  duration-300
-                  whitespace-nowrap
-                  z-50
-                "
-              >
+              {/* Name on Hover */}
+              <span className="absolute top-full left-1/2 -translate-x-1/2 mt-1 px-3 py-1 bg-white text-sm text-gray-700 shadow rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-50">
                 {user.displayName || "User"}
               </span>
 
-              {/* Logout Icon Button */}
+              {/* Logout Button */}
               <button
                 onClick={handleLogout}
                 className="text-red-500 hover:text-red-700"
@@ -147,7 +133,65 @@ const Navbar = () => {
             </div>
           )}
         </div>
+
+        {/* Hamburger (Mobile) */}
+        <div className="md:hidden">
+          <button onClick={toggleMenu} className="focus:outline-none">
+            <svg
+              className="w-6 h-6 text-gray-700"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              {isMenuOpen ? (
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              ) : (
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
+              )}
+            </svg>
+          </button>
+        </div>
       </div>
+
+      {/* Mobile Nav Menu */}
+      {isMenuOpen && (
+        <div className="md:hidden px-4 pb-4">
+          <ul className="flex flex-col gap-4 font-medium">{commonNavLinks}</ul>
+          <div className="mt-4 flex flex-col gap-2">
+            {!user ? (
+              <>
+                <Link to="/login" className="btn btn-outline btn-sm w-full">
+                  Login
+                </Link>
+                <Link to="/register" className="btn btn-outline btn-sm w-full">
+                  Register
+                </Link>
+              </>
+            ) : (
+              <button
+                onClick={() => {
+                  handleLogout();
+                  setIsMenuOpen(false);
+                }}
+                className="btn btn-outline btn-sm w-full text-red-500"
+              >
+                Logout
+              </button>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 };
