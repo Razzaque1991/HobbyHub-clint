@@ -1,13 +1,17 @@
 import { useState, useContext } from "react";
 import { toast } from "react-toastify";
-import { AuthContext } from "../../../context/AuthContext";  
+import { AuthContext } from "../../../context/AuthContext";
 import "react-toastify/dist/ReactToastify.css";
 
 function CreateGroupForm() {
   const { user } = useContext(AuthContext);
 
   if (!user) {
-    return <p className="text-center text-red-500 mt-4">🔒 Please login first to create a group.</p>;
+    return (
+      <p className="text-center text-red-500 mt-4">
+        🔒 Please login first to create a group.
+      </p>
+    );
   }
 
   const [formData, setFormData] = useState({
@@ -17,6 +21,7 @@ function CreateGroupForm() {
     meetingLocation: '',
     maxMembers: '',
     startDate: '',
+    lastDateToJoin: '',
     imageUrl: '',
     userName: user.displayName || "Anonymous",
     email: user.email
@@ -40,7 +45,7 @@ function CreateGroupForm() {
       const data = await response.json();
 
       if (data.success) {
-        toast.success("✅ Group created successfully!", { autoClose: 30000 }); 
+        toast.success("✅ Group created successfully!", { autoClose: 3000 });
         setFormData({
           groupName: '',
           hobbyCategory: '',
@@ -48,6 +53,7 @@ function CreateGroupForm() {
           meetingLocation: '',
           maxMembers: '',
           startDate: '',
+          lastDateToJoin: '',
           imageUrl: '',
           userName: user.displayName || "Anonymous",
           email: user.email
@@ -118,14 +124,31 @@ function CreateGroupForm() {
           className="input input-bordered w-full"
         />
 
-        <input
-          name="startDate"
-          type="date"
-          onChange={handleChange}
-          value={formData.startDate}
-          required
-          className="input input-bordered w-full"
-        />
+        {/* 📅 Event Date */}
+        <label className="block">
+          <span className="text-gray-700">📅 Event Date</span>
+          <input
+            name="startDate"
+            type="date"
+            onChange={handleChange}
+            value={formData.startDate}
+            required
+            className="input input-bordered w-full"
+          />
+        </label>
+
+        {/* 📌 Last Date to Join */}
+        <label className="block">
+          <span className="text-gray-700">📌 Last Date to Join</span>
+          <input
+            name="lastDateToJoin"
+            type="date"
+            onChange={handleChange}
+            value={formData.lastDateToJoin}
+            required
+            className="input input-bordered w-full"
+          />
+        </label>
 
         <input
           name="imageUrl"
@@ -150,7 +173,9 @@ function CreateGroupForm() {
           className="input input-bordered w-full bg-gray-100"
         />
 
-        <button type="submit" className="btn btn-primary w-full">✔️ Create Group</button>
+        <button type="submit" className="btn btn-primary w-full">
+          ✔️ Create Group
+        </button>
       </form>
     </div>
   );

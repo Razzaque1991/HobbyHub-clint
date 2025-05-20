@@ -13,33 +13,28 @@ const GroupDetails = () => {
     fetch(`http://localhost:3000/groups/${id}`)
       .then((res) => res.json())
       .then((data) => {
-        console.log("Fetched group:", data);  // ডিবাগ লগ
         setGroup(data);
         setLoading(false);
       })
       .catch((err) => {
-        console.error("Error loading group:", err);  // ডিবাগ লগ
+        console.error("Error loading group:", err);
         toast.error("Failed to load group");
         setLoading(false);
       });
   }, [id]);
 
   const isGroupActive = () => {
-    if (!group?.eventDate) return false;
-
+    if (!group?.startDate) return false;
     const today = new Date();
-    const eventDate = new Date(group.eventDate);
+    const eventDate = new Date(group.startDate);
+    return !isNaN(eventDate.getTime()) && eventDate >= today;
+  };
 
-    console.log("Event Date:", eventDate);  // ডিবাগ লগ
-    console.log("Today:", today);
-    console.log("Is event date valid?", !isNaN(eventDate.getTime()));  // ডিবাগ লগ
-
-    if (isNaN(eventDate.getTime())) {
-      // Invalid date
-      return false;
-    }
-
-    return eventDate >= today;
+  const canStillJoin = () => {
+    if (!group?.lastDateToJoin) return false;
+    const today = new Date();
+    const lastDate = new Date(group.lastDateToJoin);
+    return today <= lastDate;
   };
 
   const handleJoin = () => {
@@ -52,7 +47,7 @@ const GroupDetails = () => {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${user.token}`, // তোমার টোকেন যদি থাকে
+        Authorization: `Bearer ${user.token}`,
       },
       body: JSON.stringify({ userId: user.uid }),
     })
@@ -63,10 +58,10 @@ const GroupDetails = () => {
         return res.json();
       })
       .then(() => {
-        toast.success("You have joined the group!");
+        toast.success("🎉 You have joined the group!");
       })
       .catch(() => {
-        toast.error("Failed to join the group");
+        toast.error("❌ Failed to join the group");
       });
   };
 
@@ -74,28 +69,48 @@ const GroupDetails = () => {
   if (!group) return <div className="text-center mt-10">Group not found</div>;
 
   return (
-    <div className="max-w-3xl mx-auto p-4 mt-10 border rounded shadow">
-      <h2 className="text-3xl font-bold mb-2">{group.title}</h2>
+    <div className="max-w-3xl mx-auto p-4 mt-10 border rounded shadow bg-white">
+      {group.imageUrl && (
+        <img
+          src={group.imageUrl}
+          alt={group.groupName}
+          className="w-full h-64 object-cover rounded mb-5"
+        />
+      )}
+      <h2 className="text-3xl font-bold mb-2">{group.groupName}</h2>
       <p className="text-gray-600 mb-1">
-        <span className="font-semibold">Category:</span> {group.category}
+        <span className="font-semibold">Category:</span> {group.hobbyCategory}
       </p>
       <p className="text-gray-600 mb-1">
-        <span className="font-semibold">Location:</span> {group.location}
+        <span className="font-semibold">Location:</span> {group.meetingLocation}
       </p>
       <p className="text-gray-600 mb-1">
         <span className="font-semibold">Event Date:</span>{" "}
-        {new Date(group.eventDate).toLocaleDateString()}
+        {new Date(group.startDate).toLocaleDateString()}
       </p>
-      <p className="mt-4 text-gray-700">{group.description}</p>
+      <p className="text-gray-600 mb-1">
+        <span className="font-semibold">Last Date to Join:</span>{" "}
+        {new Date(group.lastDateToJoin).toLocaleDateString()}
+      </p>
+      <p className="text-gray-600 mb-1">
+        <span className="font-semibold">Max Members:</span> {group.maxMembers}
+      </p>
+      <p className="mt-4 text-gray-700 whitespace-pre-line">{group.description}</p>
 
       <div className="mt-6">
         {isGroupActive() ? (
-          <button onClick={handleJoin} className="btn btn-primary">
-            Join Group
-          </button>
+          canStillJoin() ? (
+            <button onClick={handleJoin} className="btn btn-primary">
+              ✅ Join Group
+            </button>
+          ) : (
+            <p className="text-red-500 font-semibold">
+              ❌ Joining is closed for this group
+            </p>
+          )
         ) : (
           <p className="text-red-500 font-semibold">
-            This group is no longer active
+            ⚠️ This group is no longer active
           </p>
         )}
       </div>
