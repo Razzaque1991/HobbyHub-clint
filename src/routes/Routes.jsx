@@ -5,13 +5,14 @@ import Home from "../pages/Home/Home";
 import PrivateRoute from "../components/PrivateRoute";
 import AllGroups from './../pages/Home/Groups/AllGroups';
 import GroupDetails from './../pages/Home/Groups/GroupDetails';
-import CreateGroup from './../pages/Home/Groups/CreateGroup';
 import MyGroups from './../pages/Home/Groups/MyGroups';
 import UpdateGroups from './../pages/Home/Groups/UpdateGroups';
 import Login from './../pages/Home/Auth/Login';
 import Register from './../pages/Home/Auth/Register';
 import NotFound from './../pages/Home/Others/NotFound';
 import Loader from './../pages/Home/Others/Loader';
+import CreateGroupForm from "../pages/Home/Groups/CreatGroupForm";
+ 
 
  const router = createBrowserRouter([
   {
@@ -39,7 +40,7 @@ import Loader from './../pages/Home/Others/Loader';
         path: "create-group",
         element: (
           <PrivateRoute>
-            <CreateGroup />
+            <CreateGroupForm />
           </PrivateRoute>
         ),
       },
