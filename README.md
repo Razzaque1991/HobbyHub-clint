@@ -19,7 +19,7 @@ If you are developing a production application, we recommend using TypeScript wi
 A local hobby group organizer platform where users can discover, join, and create hobby-based groups like book clubs, hiking crews, painting circles, and more.
 
 ## Live Site
-[https://your-hobbyhub-live-site-url.com](https://your-hobbyhub-live-site-url.com)
+[https://panoramic-feather.surge.sh](https://your-hobbyhub-live-site-url.com)
 
 ## Features
 - User Authentication with Email/Password and Google Login
@@ -36,11 +36,11 @@ A local hobby group organizer platform where users can discover, join, and creat
 - Tailwind CSS
 
 ## How to Run Locally
-1. Clone the repo: `git clone https://github.com/yourusername/hobbyhub.git`
+1. Clone the repo: `git clone https://github.com/Programming-Hero-Web-Course4/b11a10-client-side-Razzaque1991`
 2. Install dependencies: `npm install`
 3. Setup environment variables for Firebase and MongoDB
 4. Run the app: `npm start`
 
 ## Author
-Md.Abdur Razzaque - [GitHub Profile](https://github.com/yourusername)
+Md.Abdur Razzaque - [GitHub Profile](https://github.com/Programming-Hero-Web-Course4/b11a10-client-side-Razzaque1991)
 
