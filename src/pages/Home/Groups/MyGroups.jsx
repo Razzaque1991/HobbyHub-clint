@@ -46,39 +46,43 @@ const MyGroups = () => {
   };
 
   if (!user) {
-    return <p className="text-center text-red-500 mt-10">Please log in to view your groups.</p>;
+    return <p className="text-center text-red-500 mt-10 px-4">Please log in to view your groups.</p>;
   }
 
   if (loading) {
-    return <p className="text-center mt-10">Loading your groups...</p>;
+    return <p className="text-center mt-10 px-4">Loading your groups...</p>;
   }
 
   if (groups.length === 0) {
-    return <p className="text-center mt-10">No groups found created by you.</p>;
+    return <p className="text-center mt-10 px-4">No groups found created by you.</p>;
   }
 
   return (
     <div className="max-w-5xl mx-auto p-4 mt-8 bg-white rounded shadow">
-      <h2 className="text-2xl font-bold mb-4 text-center">🧑‍💻 My Created Groups</h2>
+      <h2 className="text-2xl font-bold mb-6 text-center">🧑‍💻 Update & delete Groups</h2>
+
+      {/* Responsive scroll wrapper */}
       <div className="overflow-x-auto">
-        <table className="table w-full border">
+        <table className="table w-full border border-collapse border-gray-200 min-w-[600px]">
           <thead className="bg-gray-100">
             <tr>
-              <th>#</th>
-              <th>Group Name</th>
-              <th>Category</th>
-              <th>Date</th>
-              <th>Actions</th>
+              <th className="px-3 py-2 text-left text-sm sm:text-base">#</th>
+              <th className="px-3 py-2 text-left text-sm sm:text-base">Group Name</th>
+              <th className="px-3 py-2 text-left text-sm sm:text-base">Category</th>
+              <th className="px-3 py-2 text-left text-sm sm:text-base">Date</th>
+              <th className="px-3 py-2 text-left text-sm sm:text-base">Actions</th>
             </tr>
           </thead>
           <tbody>
             {groups.map((group, index) => (
-              <tr key={group._id} className="hover">
-                <td>{index + 1}</td>
-                <td>{group.groupName}</td>
-                <td>{group.hobbyCategory}</td>
-                <td>{new Date(group.startDate).toLocaleDateString()}</td>
-                <td className="space-x-2">
+              <tr key={group._id} className="hover:bg-gray-50">
+                <td className="px-3 py-2 text-sm sm:text-base">{index + 1}</td>
+                <td className="px-3 py-2 text-sm sm:text-base">{group.groupName}</td>
+                <td className="px-3 py-2 text-sm sm:text-base">{group.hobbyCategory}</td>
+                <td className="px-3 py-2 text-sm sm:text-base">
+                  {new Date(group.startDate).toLocaleDateString()}
+                </td>
+                <td className="px-3 py-2 space-x-2 text-sm sm:text-base whitespace-nowrap">
                   <Link to={`/update-group/${group._id}`}>
                     <button className="btn btn-sm btn-info">✏️ Update</button>
                   </Link>
@@ -94,6 +98,8 @@ const MyGroups = () => {
           </tbody>
         </table>
       </div>
+
+      {/* Optional: On very small screens, you might want to add a card/list fallback below */}
     </div>
   );
 };
