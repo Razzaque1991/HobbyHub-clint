@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Fade } from "react-awesome-reveal";
 import { Link } from "react-router-dom";
+import ThemeToggle from "./ThemeToggle";
 
 const Home = () => {
   const [groups, setGroups] = useState([]);
@@ -17,51 +18,59 @@ const Home = () => {
   }, []);
 
   return (
-    <div className="space-y-16">
+    <div className="space-y-16 relative">
+      {/* Fixed Theme Toggle Button */}
+      <div className="fixed z-50 top-2 right-12 sm:top-4 sm:right-2 md:top-4 md:right-4">
+        <ThemeToggle />
+      </div>
 
-      {/* Banner / Slider with Navigation */}
-      <div className="carousel w-full h-[350px] md:h-[500px]">
-        <div id="slide1" className="carousel-item relative w-full">
-          <img src="https://i.ibb.co/Hpq10GKP/duy-pham-Cecb0-8-Hx-o-unsplash.jpg" className="w-full object-cover" />
-          <div className="absolute bg-black/50 inset-0 flex flex-col justify-center items-center text-white text-center p-4">
-            <h2 className="text-3xl md:text-5xl font-bold">Find Your Passion</h2>
-            <p className="mt-4">Join local hobby groups and build lasting friendships</p>
-          </div>
-          <div className="absolute flex justify-between transform -translate-y-1/2 left-4 right-4 top-1/2">
-            <a href="#slide3" className="btn btn-circle">❮</a>
-            <a href="#slide2" className="btn btn-circle">❯</a>
-          </div>
-        </div>
 
-        <div id="slide2" className="carousel-item relative w-full">
-          <img src="https://i.ibb.co/bMSKZBtY/s-h-gue-Cj-Mw-Au4-Oq-Y-unsplash.jpg" className="w-full object-cover" />
-          <div className="absolute bg-black/50 inset-0 flex flex-col justify-center items-center text-white text-center p-4">
-            <h2 className="text-3xl md:text-5xl font-bold">Create Your Own Group</h2>
-            <p className="mt-4">Start a community based on your unique interests</p>
+      {/* Banner / Slider */}
+      <div className="carousel w-full h-[250px] sm:h-[350px] md:h-[500px]">
+        {[
+          {
+            id: "slide1",
+            image: "https://i.ibb.co/Hpq10GKP/duy-pham-Cecb0-8-Hx-o-unsplash.jpg",
+            title: "Find Your Passion",
+            text: "Join local hobby groups and build lasting friendships",
+            prev: "slide3",
+            next: "slide2",
+          },
+          {
+            id: "slide2",
+            image: "https://i.ibb.co/bMSKZBtY/s-h-gue-Cj-Mw-Au4-Oq-Y-unsplash.jpg",
+            title: "Create Your Own Group",
+            text: "Start a community based on your unique interests",
+            prev: "slide1",
+            next: "slide3",
+          },
+          {
+            id: "slide3",
+            image: "https://i.ibb.co/gZRq5k5B/windows-p74ndn-YWRY4-unsplash.jpg",
+            title: "Engage, Learn & Enjoy",
+            text: "Participate in fun events, workshops, and more",
+            prev: "slide2",
+            next: "slide1",
+          },
+        ].map((slide) => (
+          <div key={slide.id} id={slide.id} className="carousel-item relative w-full">
+            <img src={slide.image} className="w-full object-cover" />
+            <div className="absolute bg-black/50 inset-0 flex flex-col justify-center items-center text-white text-center px-4">
+              <h2 className="text-xl sm:text-3xl md:text-5xl font-bold">{slide.title}</h2>
+              <p className="mt-2 sm:mt-4 text-sm sm:text-base">{slide.text}</p>
+            </div>
+            <div className="absolute flex justify-between transform -translate-y-1/2 left-4 right-4 top-1/2">
+              <a href={`#${slide.prev}`} className="btn btn-circle">❮</a>
+              <a href={`#${slide.next}`} className="btn btn-circle">❯</a>
+            </div>
           </div>
-          <div className="absolute flex justify-between transform -translate-y-1/2 left-4 right-4 top-1/2">
-            <a href="#slide1" className="btn btn-circle">❮</a>
-            <a href="#slide3" className="btn btn-circle">❯</a>
-          </div>
-        </div>
-
-        <div id="slide3" className="carousel-item relative w-full">
-          <img src="https://i.ibb.co/gZRq5k5B/windows-p74ndn-YWRY4-unsplash.jpg" className="w-full object-cover" />
-          <div className="absolute bg-black/50 inset-0 flex flex-col justify-center items-center text-white text-center p-4">
-            <h2 className="text-3xl md:text-5xl font-bold">Engage, Learn & Enjoy</h2>
-            <p className="mt-4">Participate in fun events, workshops, and more</p>
-          </div>
-          <div className="absolute flex justify-between transform -translate-y-1/2 left-4 right-4 top-1/2">
-            <a href="#slide2" className="btn btn-circle">❮</a>
-            <a href="#slide1" className="btn btn-circle">❯</a>
-          </div>
-        </div>
+        ))}
       </div>
 
       {/* Featured Groups */}
       <section className="max-w-6xl mx-auto px-4">
         <h2 className="text-3xl font-bold text-center mb-8">Featured Groups</h2>
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {groups.map(group => (
             <Fade key={group._id}>
               <div className="border p-4 rounded-lg shadow hover:shadow-xl transition">
@@ -76,33 +85,31 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Static Section 1: Why Join HobbyHub */}
-      <section className="bg-gray-100 py-12">
-        <div className="max-w-5xl mx-auto text-center px-4">
+      {/* Why Join HobbyHub */}
+      <section className="bg-gray-100 dark:bg-gray-800 py-12 px-4">
+        <div className="max-w-5xl mx-auto text-center">
           <h2 className="text-3xl font-bold mb-6">Why Join HobbyHub?</h2>
-          <div className="grid md:grid-cols-3 gap-6 text-left">
-            <div>
-              <h4 className="font-semibold text-lg">🤝 Make New Friends</h4>
-              <p className="text-gray-700">Meet people who share your passion and grow together.</p>
-            </div>
-            <div>
-              <h4 className="font-semibold text-lg">🎨 Learn New Skills</h4>
-              <p className="text-gray-700">Attend workshops and collaborative sessions with experts.</p>
-            </div>
-            <div>
-              <h4 className="font-semibold text-lg">🌟 Showcase Talents</h4>
-              <p className="text-gray-700">Participate in group events and build your portfolio.</p>
-            </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left text-gray-700 dark:text-gray-200">
+            {[
+              { title: "🤝 Make New Friends", text: "Meet people who share your passion and grow together." },
+              { title: "🎨 Learn New Skills", text: "Attend workshops and collaborative sessions with experts." },
+              { title: "🌟 Showcase Talents", text: "Participate in group events and build your portfolio." },
+            ].map((item, i) => (
+              <div key={i}>
+                <h4 className="font-semibold text-lg mb-1">{item.title}</h4>
+                <p>{item.text}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Static Section 2: Popular Categories */}
+      {/* Popular Categories */}
       <section className="max-w-6xl mx-auto px-4 py-12">
         <h2 className="text-3xl font-bold text-center mb-6">Popular Hobby Categories</h2>
-        <div className="flex flex-wrap justify-center gap-4">
+        <div className="flex flex-wrap justify-center gap-3 sm:gap-4">
           {["Drawing", "Gaming", "Photography", "Cooking", "Reading", "Writing"].map((cat, i) => (
-            <span key={i} className="bg-indigo-100 text-indigo-700 px-4 py-2 rounded-full text-sm font-medium">
+            <span key={i} className="bg-indigo-100 text-indigo-700 dark:bg-indigo-800 dark:text-indigo-100 px-4 py-2 rounded-full text-sm font-medium">
               {cat}
             </span>
           ))}
