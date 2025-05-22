@@ -11,7 +11,7 @@ const MyGroups = () => {
   useEffect(() => {
     if (!user) return;
 
-    fetch(`http://localhost:3000/groups?email=${user.email}`)
+    fetch(`https://hobby-hub-server.vercel.app/groups?email=${user.email}`)
       .then(res => res.json())
       .then(data => {
         setGroups(data);
@@ -29,7 +29,7 @@ const MyGroups = () => {
     if (!confirmDelete) return;
 
     try {
-      const res = await fetch(`http://localhost:3000/groups/${id}`, {
+      const res = await fetch(`https://hobby-hub-server.vercel.app/groups/${id}`, {
         method: "DELETE"
       });
 

@@ -10,7 +10,7 @@ const GroupDetails = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch(`http://localhost:3000/groups/${id}`)
+    fetch(`https://hobby-hub-server.vercel.app/groups/${id}`)
       .then((res) => res.json())
       .then((data) => {
         setGroup(data);
@@ -43,7 +43,7 @@ const GroupDetails = () => {
       return;
     }
 
-    fetch(`http://localhost:3000/groups/${id}/join`, {
+    fetch(`https://hobby-hub-server.vercel.app/groups/${id}/join`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

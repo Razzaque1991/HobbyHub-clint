@@ -5,7 +5,7 @@ const AllGroups = () => {
   const [groups, setGroups] = useState([]);
 
   useEffect(() => {
-    fetch("http://localhost:3000/groups")
+    fetch("https://hobby-hub-server.vercel.app/groups")
       .then((res) => res.json())
       .then((data) => setGroups(data))
       .catch((err) => console.error("Error loading groups:", err));

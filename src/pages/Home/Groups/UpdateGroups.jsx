@@ -24,7 +24,7 @@ function UpdateGroupForm() {
   });
 
   useEffect(() => {
-    fetch(`http://localhost:3000/groups/${id}`)
+    fetch(`https://hobby-hub-server.vercel.app/groups/${id}`)
       .then(res => res.json())
       .then(data => {
         setFormData(prev => ({ ...prev, ...data }));
@@ -40,7 +40,7 @@ function UpdateGroupForm() {
   const confirmUpdate = async () => {
     try {
       const { _id, ...updatePayload } = formData;
-      const res = await fetch(`http://localhost:3000/groups/${id}`, {
+      const res = await fetch(`https://hobby-hub-server.vercel.app/groups/${id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(updatePayload),
